@@ -1,0 +1,2 @@
+# Architecture
+Modular monolith: React/TypeScript (planned) → REST → Spring Boot 4.2.0 / Java 21 → PostgreSQL 17. Maven wrapper builds the backend; Docker Compose runs the database. Controllers handle HTTP, services handle business rules, repositories handle persistence. Organize by feature. Flyway owns schema changes; Hibernate validates mapped entities. M1 uses JdbcTemplate for a simple connectivity probe. No business endpoints until M2 security. Localhost-only binding is a development safeguard, not authentication.

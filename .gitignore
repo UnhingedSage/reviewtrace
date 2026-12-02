@@ -1,0 +1,87 @@
+# Java
+target/
+*.class
+*.jar
+*.log
+
+# Frontend
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Python research
+.venv/
+__pycache__/
+*.pyc
+*.joblib
+*.pkl
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local data
+postgres-data/
+uploads/
+backups/
+
+# Testing
+test-results/
+playwright-report/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+EOFcat > .gitignore <<'EOF'
+# Java
+target/
+*.class
+*.jar
+*.log
+
+# Frontend
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Python research
+.venv/
+__pycache__/
+*.pyc
+*.joblib
+*.pkl
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local data
+postgres-data/
+uploads/
+backups/
+
+# Testing
+test-results/
+playwright-report/
+
+# Operating systems
+.DS_Store
+Thumbs.db
