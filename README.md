@@ -2,7 +2,7 @@
 Collaborative investigation and anomaly detection platform for synthetic financial transactions.
 
 ## Status
-Early backend foundation (M1 candidate). Authentication, ingestion, detection, collaboration and frontend are planned, not implemented.
+Verified backend foundation (M1 complete). Six automated tests passing. Authentication, ingestion, detection, collaboration and frontend are planned, not implemented.
 
 ## Local development
 Requires Java 21, Docker Compose and the Maven wrapper. Copy `.env.example` to `.env` on a fresh installation and replace the placeholder password with a random hexadecimal value before starting the database. Never commit `.env`. Existing database volumes retain their original credentials.
