@@ -123,3 +123,46 @@ rejection. Simultaneous-request stress testing remains pending.
 Audit history is application-level append-only, not tamper-proof.
 
 Next milestone: React and TypeScript frontend.
+
+## Milestone 6 — Interactive Frontend
+
+### Implemented Features
+
+- React and TypeScript frontend.
+- Session-based authentication and CSRF integration.
+- Workspace navigation and management.
+- Transaction ingestion and browsing.
+- Explainable anomaly findings.
+- Complete investigation lifecycle.
+- Assignment and priority management.
+- Collaborative discussion and activity history.
+- Workspace membership interface.
+- Explicit workspace routing.
+
+### Verified Results
+
+| Metric | Result |
+|---|---|
+| Frontend automated tests | 4/4 passed |
+| Backend HTTP acceptance checks (M2-M5) | 152 passed |
+| Backend JUnit regression tests | 7 passed |
+| TypeScript compilation | Passed |
+| Production build | Passed |
+| Production build duration | 712 ms |
+| Compressed JavaScript bundle | 88.92 KB |
+| Transactions analyzed through UI | 5,000 |
+| Findings generated | 15 |
+| Complete investigation lifecycle | Passed |
+| Investigation audit events | 8 |
+| Final investigation version | 6 |
+
+### Known Limitations
+
+Navigation stability improved following explicit routing changes.
+Extended browser stability testing remains pending.
+Frontend membership creation has not been manually verified.
+Responsive layout and audit presentation require refinement.
+Automated frontend tests cover API contracts rather than full
+browser workflows.
+
+Next milestone: Advanced analytics and visual refinement.
