@@ -1,0 +1,45 @@
+services:
+  postgres:
+    build: ./database
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-reviewtrace}
+      POSTGRES_USER: ${POSTGRES_USER:-reviewtrace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password}
+    volumes:
+      - release_pgdata_alpine:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-reviewtrace}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-reviewtrace}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:8080/actuator/health]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+  frontend:
+    build: ./frontend
+    ports:
+      - '127.0.0.1:${REVIEWTRACE_PORT:-8090}:8080'
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/api/v1/health]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  release_pgdata_alpine:
