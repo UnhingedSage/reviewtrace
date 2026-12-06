@@ -87,3 +87,39 @@ Performance measurements represent local benchmarks.
 The V1 baseline is preserved for future optimization.
 
 Next milestone: Collaborative investigation management.
+
+## Milestone 5 — Collaborative Investigation Management
+
+### Implemented Features
+
+- Investigation creation from flagged transactions.
+- Case assignment and priority management.
+- Validated investigation lifecycle transitions.
+- Collaborative comments and resolution documentation.
+- Optimistic locking and stale-update rejection.
+- Case reopening with historical evidence preservation.
+- Transactional investigation audit history.
+- Workspace-scoped authorization and database constraints.
+- Investigation filtering and pagination.
+
+### Verified Results
+
+| Metric | Result |
+|---|---|
+| M5 HTTP acceptance checks | 52 passed |
+| Combined M2-M5 HTTP checks | 152 passed |
+| JUnit regression tests | 7 passed |
+| Mathematical assertions | 10 passed |
+| Database migrations | 4 successful |
+| Investigation audit events | 8 verified |
+| Duplicate investigations | 0 |
+| Cross-workspace investigations | 0 |
+| Post-M5 5,000-row ingestion | 0.498 seconds |
+
+### Limitations
+
+Optimistic locking has been verified through stale-version
+rejection. Simultaneous-request stress testing remains pending.
+Audit history is application-level append-only, not tamper-proof.
+
+Next milestone: React and TypeScript frontend.
