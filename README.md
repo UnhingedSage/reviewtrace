@@ -19,3 +19,31 @@ Stop the backend with Ctrl+C and the database with `docker compose stop`.
 The tests use the local development PostgreSQL database and apply migrations; they do not insert business records. Do not point them at production. The application is localhost-only and has no authentication yet. Use synthetic data only.
 
 See [specification](docs/specification.md), [architecture](docs/architecture.md), [database](docs/database.md), [API](docs/api.md) and [roadmap](docs/roadmap.md).
+
+## Milestone 3 — Transaction Ingestion
+
+Implemented and verified on December 5, 2026.
+
+- CSV ingestion with record-level validation and rejection reports.
+- Financial amounts represented using BigDecimal.
+- Workspace-scoped duplicate prevention.
+- Transactional rollback for malformed CSV files.
+- Role-based import authorization and workspace isolation.
+- Paginated transaction retrieval, filtering and sorting.
+- Reproducible synthetic transaction generation.
+
+### Verification
+
+| Metric | Result |
+|---|---|
+| JUnit regression tests | 6 passed |
+| M2 HTTP checks | 31 passed |
+| M3 HTTP checks | 39 passed |
+| Synthetic transactions imported | 5,000 |
+| Local import duration | 0.425 seconds |
+| Approximate throughput | 11,765 transactions/second |
+
+Performance figures represent a single local benchmark
+using synthetic data, not production guarantees.
+
+Next milestone: Explainable anomaly detection.
