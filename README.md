@@ -47,3 +47,43 @@ Performance figures represent a single local benchmark
 using synthetic data, not production guarantees.
 
 Next milestone: Explainable anomaly detection.
+
+## Milestone 4 — Explainable Anomaly Detection
+
+Implemented and verified on December 5, 2026.
+
+### Features
+
+- Seven statistical and behavioral anomaly detection rules.
+- Account-specific and currency-specific historical baselines.
+- Chronological analysis with temporal leakage prevention.
+- Explainable numerical evidence and heuristic severity scoring.
+- Workspace-scoped authorization and finding deduplication.
+- Deterministic synthetic evaluation and performance benchmarking.
+
+### Verified Results
+
+| Metric | Result |
+|---|---|
+| Detection algorithms | 7 |
+| Mathematical checks | 10 passed |
+| JUnit tests | 7 passed |
+| Synthetic evaluation size | 5,000 |
+| Precision | 18.80% |
+| Recall | 100.00% |
+| F1-score | 31.65% |
+| Standalone detection time | 0.0664 seconds |
+| Database-backed analysis time | 0.1305 seconds |
+| Duplicate findings on repeated analysis | 0 |
+| Cross-workspace findings | 0 |
+
+### Evaluation Limitations
+
+The evaluation uses synthetic transactions with injected amount
+anomalies. Legitimate behavioral changes may generate findings.
+Risk scores are heuristic indicators, not fraud probabilities.
+Performance measurements represent local benchmarks.
+
+The V1 baseline is preserved for future optimization.
+
+Next milestone: Collaborative investigation management.
