@@ -207,3 +207,29 @@ Production-scale performance remains to be evaluated.
 Responsive layout requires additional testing.
 
 Next milestone: Comprehensive evaluation and security testing.
+
+## Engineering Evaluation
+
+ReviewTrace has been evaluated through functional regression,
+mathematical correctness, database integrity, dependency
+security and concurrent modification testing.
+
+| Metric | Result |
+|---|---:|
+| HTTP acceptance checks | 174 passed |
+| Backend automated tests | 7 passed |
+| Frontend automated tests | 4 passed |
+| Mathematical assertions | 10 passed |
+| Concurrent update trials | 10/10 passed |
+| API benchmark requests | 250 |
+| Analytics p95 latency | 16.93 ms |
+| Transaction query p95 latency | 8.53 ms |
+| 5,000-transaction ingestion | 433.04 ms |
+| 5,000-transaction analysis | 50.36 ms |
+| Known dependency advisory matches | 0 at scan time |
+
+Results were obtained in a local development environment
+using synthetic financial data.
+
+See [M8 Engineering Evaluation](docs/m8.md) for methodology,
+detection metrics, reproduction instructions and limitations.
